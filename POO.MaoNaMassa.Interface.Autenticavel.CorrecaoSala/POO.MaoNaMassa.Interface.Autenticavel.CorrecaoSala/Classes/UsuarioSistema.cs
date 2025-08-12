@@ -1,0 +1,43 @@
+﻿using POO.MaoNaMassa.Interface.Autenticavel.CorrecaoSala.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace POO.MaoNaMassa.Interface.Autenticavel.CorrecaoSala.Classes
+{
+    internal class UsuarioSistema : IAutenticavel
+    {
+        static List<UsuarioSistema> _Autenticacoes = new List<UsuarioSistema>();
+
+        public void Logar(string user, string password)
+        {
+            UserInfo usuarioSelecionado = null;
+            foreach (var userInfo in UserInfo.AllUsers)
+            {
+                if (userInfo.User == user)
+                {
+                    usuarioSelecionado = userInfo;
+                    break;
+                }
+            }
+            if(usuarioSelecionado == null || usuarioSelecionado.Password != password)
+            {
+                throw new Exception("Usuário ou senha incorretos!");
+            }
+
+            Autenticar();            
+        }
+        public void Autenticar()
+        {
+            _Autenticacoes.Add(this);
+            Console.WriteLine("Usuário Autenticado!");
+        }
+
+        public void Deslogar()
+        {
+            _Autenticacoes.Remove(this);
+        }
+    }
+}
